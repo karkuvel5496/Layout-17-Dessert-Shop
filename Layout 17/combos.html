@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Combos Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#5a2c2c;
+}
+
+header{
+  background:#fbd1d1;
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#7b1e1e;
+  font-weight:500;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-menu{
+  position:absolute;
+  top:35px;
+  left:0;
+  background:#fff;
+  width:170px;
+  border-radius:6px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  display:none;
+  z-index:1000;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:9px 12px;
+  font-size:14px;
+  color:#5a2c2c;
+}
+
+.dropdown-menu a:hover{
+  background:#fdecec;
+}
+
+.dropdown:hover .dropdown-menu{
+  display:block;
+}
+
+.search-box{
+  position:relative;
+}
+
+.search-box input{
+  padding:6px 35px 6px 12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.search-results{
+  position:absolute;
+  top:40px;
+  right:0;
+  background:#fff;
+  width:220px;
+  border-radius:6px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  display:none;
+}
+
+.search-results div{
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.search-results span{
+  background:#fdecec;
+  padding:6px;
+  border-radius:6px;
+  font-size:13px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.search-results span:hover{
+  background:#f8caca;
+}
+
+.auth-btn{
+  background:#f08a8a;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  border:none;
+}
+
+.dessert-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  text-align: center;
+  color: #a63c5b;
+  margin-bottom: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fdebed;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 10px 0 5px;
+}
+
+.card p {
+  font-weight: bold;
+  color: #555;
+}
+
+.card button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  background: #c84b6b;
+  color: #fff;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.card button:hover {
+  background: #a63c5b;
+}
+
+
+
+ .footer{
+  background:#ffd1cf;
+  padding:0 40px 20px;
+  color:#7b1e1e;
+}
+
+.footer-wave{
+  height:60px;
+  background:#f8b9b5;
+  border-radius:0 0 100% 100%;
+}
+
+.footer-title{
+  text-align:center;
+  margin:25px 0;
+  font-weight:600;
+}
+
+.footer-content{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px;
+}
+
+.footer-box a{
+  display:block;
+  text-decoration:none;
+  color:#7b1e1e;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.footer-box p{
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.logo-icon{
+  font-size:36px;
+  color:#7b1e1e;
+}
+
+.social i{
+  font-size:20px;
+  margin-right:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social i:hover{
+  color:#d92f58;
+}
+
+.copyright{
+  text-align:center;
+  margin-top:20px;
+  font-size:13px;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.modal-box{
+  background:#fff;
+  width:320px;
+  padding:25px;
+  border-radius:15px;
+  position:relative;
+}
+
+.modal-box h3{
+  margin-bottom:15px;
+}
+
+.modal-box input{
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.modal-box button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#f08a8a;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  cursor:pointer;
+  font-size:18px;
+  color:red;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>The Dessert House</h2>
+
+  <nav>
+    <a href="about.html">About Us</a>
+
+    <div class="dropdown">
+      <a href="#">Desserts ▾</a>
+      <div class="dropdown-menu">
+        <a href="all.html">All Desserts</a>
+        <a href="pastry.html">Pastry</a>
+        <a href="brownie.html">Brownies</a>
+        <a href="tart.html">Tart</a>
+        <a href="tea.html">Tea Cake</a>
+        <a href="cup.html">Cup Cake</a>
+        <a href="jar.html">Jar Cake</a>
+        <a href="combos.html">Combos</a>
+      </div>
+    </div>
+
+    <a href="contact.html">Contact</a>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search" onclick="showSearch()">
+      <div class="search-results" id="searchResults">
+        <div>
+          <a href="brownie.html"><span>Brownies</span></a>
+          <a href="pastry.html"><span>Pastry</span></a>
+          <a href="cup.html"><span>Cup cake</span></a>
+          <a href="tart.html"><span>Tart</span></a>
+          <a href="tea.html"><span>Tea cake</span></a>
+          <a href="jar.html"><span>Jar cake</span></a>
+        </div>
+      </div>
+    </div>
+
+    <button class="auth-btn" onclick="openLogin()">Log In / Sign Up</button>
+  </nav>
+</header>
+
+
+<div class="dessert-container">
+  <h2 class="title">Combos</h2>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <img src="d5.png" alt="">
+      <h3>Butterscotch Pastries</h3>
+      <p>Rs. 99/-</p>
+      <button>Order Online</button>
+    </div>
+
+    <div class="card">
+      <img src="d6.png" alt="">
+      <h3>Black Forest Pastry</h3>
+      <p>Rs. 99/-</p>
+      <button>Order Online</button>
+    </div>
+
+    <div class="card">
+      <img src="d7.png" alt="">
+      <h3>Red Velvet Pastry</h3>
+      <p>Rs. 99/-</p>
+      <button>Order Online</button>
+    </div>
+
+    <div class="card">
+      <img src="d4.png" alt="">
+      <h3>Kitkat Brownie</h3>
+      <p>Rs. 119/-</p>
+      <button>Order Online</button>
+    </div>
+
+    <div class="card">
+      <img src="d5.png" alt="">
+      <h3>Classic Walnut Brownie</h3>
+      <p>Rs. 119/-</p>
+      <button>Order Online</button>
+    </div>
+
+    <div class="card">
+      <img src="d6.png" alt="">
+      <h3>Double Chocolate Brownie</h3>
+      <p>Rs. 119/-</p>
+      <button>Order Online</button>
+    </div>
+
+
+<footer class="footer">
+
+  <div class="footer-wave"></div>
+
+  <h3 class="footer-title">Quick links</h3>
+
+  <div class="footer-content">
+
+    <div class="footer-box">
+      <i class="fa-solid fa-cake-candles logo-icon"></i>
+      <h4>The Dessert House</h4>
+    </div>
+
+    <div class="footer-box">
+      <a href="#">About Us</a>
+      <a href="#">Desserts</a>
+      <a href="#">Contact</a>
+      <a href="#">Blogs</a>
+    </div>
+
+    <div class="footer-box">
+      <a href="#">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="footer-box">
+      <p><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+      <p><i class="fa-solid fa-envelope"></i> contact@thedesserthouse.in</p>
+
+      <div class="social">
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2024 thedesserthouse.in
+  </p>
+
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeLogin()">✖</span>
+    <h3>Login / Sign Up</h3>
+    <input type="email" placeholder="Enter Email ID">
+    <button>Get OTP →</button>
+    <p style="font-size:11px;margin-top:10px;">
+      By continuing, I agree to The Dessert House's Terms & Conditions and Privacy Policy.
+    </p>
+  </div>
+</div>
+
+<script>
+function showSearch(){
+  document.getElementById("searchResults").style.display="block";
+}
+
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-box")){
+    document.getElementById("searchResults").style.display="none";
+  }
+});
+
+function openLogin(){
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginModal").style.display="none";
+}
+</script>
+
+</body>
+</html>

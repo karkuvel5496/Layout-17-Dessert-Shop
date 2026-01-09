@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#5a2c2c;
+}
+
+header{
+  background:#fbd1d1;
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#7b1e1e;
+  font-weight:500;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown-menu{
+  position:absolute;
+  top:35px;
+  left:0;
+  background:#fff;
+  width:170px;
+  border-radius:6px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  display:none;
+  z-index:1000;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:9px 12px;
+  font-size:14px;
+  color:#5a2c2c;
+}
+
+.dropdown-menu a:hover{
+  background:#fdecec;
+}
+
+.dropdown:hover .dropdown-menu{
+  display:block;
+}
+
+.search-box{
+  position:relative;
+}
+
+.search-box input{
+  padding:6px 35px 6px 12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.search-results{
+  position:absolute;
+  top:40px;
+  right:0;
+  background:#fff;
+  width:220px;
+  border-radius:6px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  display:none;
+}
+
+.search-results div{
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.search-results span{
+  background:#fdecec;
+  padding:6px;
+  border-radius:6px;
+  font-size:13px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.search-results span:hover{
+  background:#f8caca;
+}
+
+.auth-btn{
+  background:#f08a8a;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  border:none;
+}
+
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#333;
+}
+
+.about{
+  padding:60px 80px;
+  text-align:center;
+}
+
+.about h2{
+  color:#7b1e1e;
+  margin-bottom:10px;
+}
+
+.tagline{
+  color:#b03a5b;
+  margin-bottom:10px;
+}
+
+.intro{
+  max-width:700px;
+  margin:0 auto 40px;
+  font-size:14px;
+}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1fr;
+  gap:30px;
+  align-items:center;
+  margin-bottom:40px;
+}
+
+.feature h3{
+  color:#b03a5b;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  font-size:13px;
+}
+
+.illustration img{
+  width:100%;
+  max-width:300px;
+}
+
+/* STORY */
+.story{
+  max-width:900px;
+  margin:0 auto 50px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* BIG CARD */
+.big-card{
+  background:#fdecec;
+  border-radius:25px;
+  padding:40px;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.big-text{
+  text-align:left;
+  font-size:13px;
+}
+
+.big-text p{
+  margin-bottom:10px;
+}
+
+.bold{
+  font-weight:600;
+}
+
+.highlight{
+  color:#d92f58;
+  font-weight:600;
+}
+
+.big-img img{
+  width:100%;
+  border-radius:20px;
+}
+
+/* WAVE */
+.award-wave{
+  margin-top:40px;
+  background:#d92f58;
+  color:#fff;
+  padding:18px;
+  border-radius:100% 100% 0 0;
+  font-weight:500;
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-top:25px;
+}
+
+.stat{
+  background:#d92f58;
+  color:#fff;
+  padding:15px 30px;
+  border-radius:15px;
+  font-weight:500;
+}
+
+.stat.light{
+  background:#fdecec;
+  color:#d92f58;
+}
+
+
+ .footer{
+  background:#ffd1cf;
+  padding:0 40px 20px;
+  color:#7b1e1e;
+}
+
+.footer-wave{
+  height:60px;
+  background:#f8b9b5;
+  border-radius:0 0 100% 100%;
+}
+
+.footer-title{
+  text-align:center;
+  margin:25px 0;
+  font-weight:600;
+}
+
+.footer-content{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px;
+}
+
+.footer-box a{
+  display:block;
+  text-decoration:none;
+  color:#7b1e1e;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.footer-box p{
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.logo-icon{
+  font-size:36px;
+  color:#7b1e1e;
+}
+
+.social i{
+  font-size:20px;
+  margin-right:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social i:hover{
+  color:#d92f58;
+}
+
+.copyright{
+  text-align:center;
+  margin-top:20px;
+  font-size:13px;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.modal-box{
+  background:#fff;
+  width:320px;
+  padding:25px;
+  border-radius:15px;
+  position:relative;
+}
+
+.modal-box h3{
+  margin-bottom:15px;
+}
+
+.modal-box input{
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.modal-box button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#f08a8a;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  cursor:pointer;
+  font-size:18px;
+  color:red;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>The Dessert House</h2>
+
+  <nav>
+    <a href="about.html">About Us</a>
+
+    <div class="dropdown">
+      <a href="#">Desserts ▾</a>
+      <div class="dropdown-menu">
+        <a href="all.html">All Desserts</a>
+        <a href="pastry.html">Pastry</a>
+        <a href="brownie.html">Brownies</a>
+        <a href="tart.html">Tart</a>
+        <a href="tea.html">Tea Cake</a>
+        <a href="cup.html">Cup Cake</a>
+        <a href="jar.html">Jar Cake</a>
+        <a href="combos.html">Combos</a>
+      </div>
+    </div>
+
+    <a href="contact.html">Contact</a>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search" onclick="showSearch()">
+      <div class="search-results" id="searchResults">
+        <div>
+         <a href="brownie.html"><span>Brownies</span></a>
+          <a href="pastry.html"><span>Pastry</span></a>
+          <a href="cup.html"><span>Cup cake</span></a>
+          <a href="tart.html"><span>Tart</span></a>
+          <a href="tea.html"><span>Tea cake</span></a>
+          <a href="jar.html"><span>Jar cake</span></a>
+        </div>
+      </div>
+    </div>
+
+    <button class="auth-btn" onclick="openLogin()">Log In / Sign Up</button>
+  </nav>
+</header>
+
+
+
+<section class="about">
+
+  <h2>About Us</h2>
+  <h4 class="tagline">Food of The Gods, Freshly Baked!</h4>
+  <p class="intro">
+    Since 2024, we've been serving our guests the best quality treats,
+    traditionally made and presented with care.
+  </p>
+
+  <div class="features">
+    <div class="feature">
+      <h3>AUTHENTIC RECIPES</h3>
+      <p>Our products are based on traditional home-style recipes using fresh ingredients.</p>
+    </div>
+
+    <div class="illustration">
+      <img src="a1.png" alt="Dessert Shop">
+    </div>
+
+    <div class="feature">
+      <h3>COMMITTED TO QUALITY</h3>
+      <p>From our ingredients to our kitchen operations and guest services, we always prioritize quality.</p>
+    </div>
+
+    <div class="feature">
+      <h3>BAKED WITH LOVE</h3>
+      <p>Our passion for baking is poured into every recipe, serving smiles on a plate everyday.</p>
+    </div>
+
+    <div class="feature">
+      <h3>HONESTLY PRICED</h3>
+      <p>We constantly strive to offer the best products at the right prices.</p>
+    </div>
+  </div>
+
+  <div class="story">
+    <p>
+      <strong>"The dessert house"</strong> would be a dedicated establishment for sweet foods and indulgent range
+      of offerings that include brownies, cakes, desserts, chocolates, breads, and savouries.
+    </p>
+
+    <p>
+      From our humble beginnings in 2024, when the first The dessert house pastry store opened its doors
+      at Karaikudi, Tamil Nadu, India, we've grown to become a Pan-India chain of patisseries
+      with stores in over 10 cities.
+    </p>
+
+    <p>
+      Our mission is to spread happiness by serving smiles on a plate, and this journey continues
+      as we open The dessert house patisseries across the country.
+    </p>
+  </div>
+
+  <div class="big-card">
+    <div class="big-text">
+      <p class="bold">We as a brand believe in the power of wishes.</p>
+
+      <p class="highlight">
+        Remember the days when you believed anything was possible?
+      </p>
+
+      <p>
+        When dreams felt like they were within reach? We want to bring that sense of
+        wonder back to your life.
+      </p>
+
+      <p>
+        With every cake we create, we aim to spark joy and remind you that dreams do come true.
+      </p>
+
+      <p>
+        At the heart of our journey is constant innovation. Our in-house R & D centre helps us
+        discover new flavours, reimagine classic desserts, and craft experiences that delight
+        with every bite.
+      </p>
+
+      <p>
+        This commitment to creativity and quality has not only won hearts but also earned us
+        industry recognition, including winning the Swiggy Award for Best Dessert Brand.
+      </p>
+    </div>
+
+    <div class="big-img">
+      <img src="a2.png">
+    </div>
+  </div>
+
+  <div class="award-wave">
+    Swiggy Award for Best Dessert Brand
+  </div>
+
+  <div class="stats">
+    <div class="stat">Founded in 2024</div>
+    <div class="stat light">10 Cities</div>
+    <div class="stat">20+ Unique Desserts</div>
+  </div>
+
+</section>
+
+
+<footer class="footer">
+
+  <div class="footer-wave"></div>
+
+  <h3 class="footer-title">Quick links</h3>
+
+  <div class="footer-content">
+
+    <div class="footer-box">
+      <i class="fa-solid fa-cake-candles logo-icon"></i>
+      <h4>The Dessert House</h4>
+    </div>
+
+    <div class="footer-box">
+      <a href="#">About Us</a>
+      <a href="#">Desserts</a>
+      <a href="#">Contact</a>
+      <a href="#">Blogs</a>
+    </div>
+
+    <div class="footer-box">
+      <a href="#">FAQ</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms and Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="footer-box">
+      <p><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+      <p><i class="fa-solid fa-envelope"></i> contact@thedesserthouse.in</p>
+
+      <div class="social">
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2024 thedesserthouse.in
+  </p>
+
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeLogin()">✖</span>
+    <h3>Login / Sign Up</h3>
+    <input type="email" placeholder="Enter Email ID">
+    <button>Get OTP →</button>
+    <p style="font-size:11px;margin-top:10px;">
+      By continuing, I agree to The Dessert House's Terms & Conditions and Privacy Policy.
+    </p>
+  </div>
+</div>
+
+<script>
+function showSearch(){
+  document.getElementById("searchResults").style.display="block";
+}
+
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".search-box")){
+    document.getElementById("searchResults").style.display="none";
+  }
+});
+
+function openLogin(){
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
